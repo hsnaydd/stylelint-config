@@ -22,7 +22,8 @@ module.exports = {
       '/^border/': ['none'],
       // `all` as a word of its own, not the one in `allow-discrete`.
       '/^transition/': ['/(^|[\\s,])all(?![\\w-])/'],
-      '/^background/': ['http:', 'https:'],
+      // External URLs only: inline SVG images contain a namespace URL.
+      '/^background/': ['/url\\(\\s*["\']?https?:/i'],
     },
     'font-family-name-quotes': 'always-where-recommended',
     'font-family-no-duplicate-names': true,
