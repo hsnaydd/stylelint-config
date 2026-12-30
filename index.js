@@ -20,8 +20,10 @@ module.exports = {
     'declaration-no-important': true,
     'declaration-property-value-disallowed-list': {
       '/^border/': ['none'],
-      '/^transition/': ['/all/'],
-      '/^background/': ['http:', 'https:'],
+      // `all` as a word of its own, not the one in `allow-discrete`.
+      '/^transition/': ['/(^|[\\s,])all(?![\\w-])/'],
+      // External URLs only: inline SVG images contain a namespace URL.
+      '/^background/': ['/url\\(\\s*["\']?https?:/i'],
     },
     'font-family-name-quotes': 'always-where-recommended',
     'font-family-no-duplicate-names': true,

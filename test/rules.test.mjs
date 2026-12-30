@@ -56,6 +56,30 @@ const cases = [
     rules: ['declaration-property-value-disallowed-list'],
   },
   {
+    name: 'disallows all in a transition list',
+    file: 'a.css',
+    code: '.a {\n  transition:\n    opacity 0.2s,\n    all 0.3s;\n}\n',
+    rules: ['declaration-property-value-disallowed-list'],
+  },
+  {
+    name: 'disallows transition-property: all',
+    file: 'a.css',
+    code: '.a {\n  transition-property: all;\n}\n',
+    rules: ['declaration-property-value-disallowed-list'],
+  },
+  {
+    name: 'disallows http: background images',
+    file: 'a.css',
+    code: ".a {\n  background: url('http://example.com/a.png') no-repeat;\n}\n",
+    rules: ['declaration-property-value-disallowed-list'],
+  },
+  {
+    name: 'disallows https: background images',
+    file: 'a.css',
+    code: ".a {\n  background-image: url('https://example.com/a.png');\n}\n",
+    rules: ['declaration-property-value-disallowed-list'],
+  },
+  {
     name: 'requires numeric font weights',
     file: 'a.css',
     code: '.a {\n  font-weight: bold;\n}\n',
@@ -186,6 +210,21 @@ const validCases = [
     name: 'allows initial as a value',
     file: 'a.css',
     code: '.a {\n  color: initial;\n}\n',
+  },
+  {
+    name: 'allows allow-discrete in transitions',
+    file: 'a.css',
+    code: '.a {\n  transition: display 0.2s allow-discrete;\n}\n',
+  },
+  {
+    name: 'allows relative background images',
+    file: 'a.css',
+    code: ".a {\n  background-image: url('../images/a.png');\n}\n",
+  },
+  {
+    name: 'allows inline SVG background images with a namespace URL',
+    file: 'a.css',
+    code: '.a {\n  background-image: url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\'/%3E");\n}\n',
   },
 ];
 
