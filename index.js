@@ -20,7 +20,8 @@ module.exports = {
     'declaration-no-important': true,
     'declaration-property-value-disallowed-list': {
       '/^border/': ['none'],
-      '/^transition/': ['/all/'],
+      // `all` as a word of its own, not the one in `allow-discrete`.
+      '/^transition/': ['/(^|[\\s,])all(?![\\w-])/'],
       '/^background/': ['http:', 'https:'],
     },
     'font-family-name-quotes': 'always-where-recommended',
