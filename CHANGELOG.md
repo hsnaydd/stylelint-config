@@ -1,5 +1,14 @@
 # Changelog
 
+## [9.0.2](https://github.com/hsnaydd/stylelint-config/compare/v9.0.1...v9.0.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* allow allow-discrete in transitions ([b7af531](https://github.com/hsnaydd/stylelint-config/commit/b7af531532ffb795279ee42abb69d205bc79c13d))
+* make the ban on external background URLs work ([3750cca](https://github.com/hsnaydd/stylelint-config/commit/3750ccad29b2488bf3f63735b1a3d1747c825744))
+* upgrade stylelint-order to v9 ([a5f281f](https://github.com/hsnaydd/stylelint-config/commit/a5f281f9590a44a5709e0c0d7ac58e10bca1d9b9))
+
 ## [9.0.1](https://github.com/hsnaydd/stylelint-config/compare/v9.0.0...v9.0.1) (2026-11-21)
 
 
